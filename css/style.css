@@ -1,0 +1,347 @@
+:root {
+    /* Светлая тема (мягкая для глаз) */
+    --bg-body: #f4f5f7;
+    --bg-card: #ffffff;
+    --bg-matrix: #f8f9fa;
+    --text-main: #22252a;
+    --text-muted: #5a606d;
+    --border-color: #dce0e8;
+    --accent-yellow: #ffd600;
+    --accent-yellow-hover: #f0c800;
+    --accent-text: #1a1a1a;
+    --primary-btn: #2b303a;
+    --primary-btn-text: #ffffff;
+    --success-bg: #e6f4ea;
+    --success-text: #137333;
+    --error-bg: #fce8e6;
+    --error-text: #c5221f;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+    /* Тёмная тема (глубокий графит) */
+    --bg-body: #141619;
+    --bg-card: #1e2126;
+    --bg-matrix: #262a30;
+    --text-main: #e6e8ec;
+    --text-muted: #9aa0ab;
+    --border-color: #323741;
+    --accent-yellow: #ffdf00;
+    --accent-yellow-hover: #e6c800;
+    --accent-text: #121212;
+    --primary-btn: #373d49;
+    --primary-btn-text: #ffffff;
+    --success-bg: #163320;
+    --success-text: #81c995;
+    --error-bg: #3c1816;
+    --error-text: #f28b82;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Шапка и логотипы */
+.header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 24px;
+    box-shadow: var(--shadow);
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo-img {
+    height: 38px;
+    width: auto;
+    display: block;
+}
+
+.logo-symbol {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+/* Логика переключения логотипов */
+[data-theme="light"] .logo-for-dark {
+    display: none;
+}
+
+[data-theme="dark"] .logo-for-light {
+    display: none;
+}
+
+/* Основной контейнер */
+.main-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 28px auto;
+    padding: 0 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.intro-card, .workspace-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Панель настроек */
+.settings-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.setting-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Инпуты и кнопки */
+.select-input, .text-input {
+    background-color: var(--bg-matrix);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.select-input:focus, .text-input:focus {
+    border-color: var(--accent-yellow);
+}
+
+.small {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--accent-yellow);
+    color: var(--accent-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-yellow-hover);
+}
+
+.btn-secondary {
+    background-color: var(--primary-btn);
+    color: var(--primary-btn-text);
+}
+
+.btn-accent {
+    background-color: var(--accent-yellow);
+    color: var(--accent-text);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background-color: var(--bg-matrix);
+}
+
+/* Сетка матрицы */
+.matrix-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: var(--bg-matrix);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.matrix-grid {
+    display: inline-grid;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+    padding: 8px 18px;
+    border-left: 3px solid var(--text-main);
+    border-right: 3px solid var(--text-main);
+    border-radius: 8px;
+}
+
+.matrix-cell {
+    min-width: 64px;
+    padding: 10px 12px;
+    text-align: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.matrix-cell.rhs {
+    border-left: 3px solid var(--accent-yellow);
+    margin-left: 8px;
+}
+
+.row-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding-right: 8px;
+}
+
+/* Операции и ответы */
+.operations-panel, .answer-panel {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.op-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.answer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.answer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.answer-item input {
+    width: 90px;
+}
+
+.answer-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.feedback {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: none;
+}
+
+.feedback.success {
+    display: block;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.feedback.error {
+    display: block;
+    background-color: var(--error-bg);
+    color: var(--error-text);
+}
+
+/* Подвал */
+.footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    padding: 16px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* Адаптив для смартфонов */
+@media (max-width: 640px) {
+    .logo-img {
+        height: 28px;
+    }
+    .logo-symbol {
+        height: 30px;
+    }
+    .header-container {
+        flex-wrap: wrap;
+    }
+}
